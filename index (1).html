@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دفتر — Daftar</title>
+  <style>
+    :root {
+      --bg: #f4ede3;
+      --paper: #fbf7f1;
+      --paper-2: #efe5d8;
+      --espresso: #3b281e;
+      --mocha: #6a4c3b;
+      --latte: #a6846b;
+      --sand: #dfd1bf;
+      --ink: #2b1d16;
+      --muted: #765e4f;
+      --accent: #8a5a3c;
+      --danger: #9e3b33;
+      --ok: #3f6d4e;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59, 40, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #f9f4ec 0%, var(--bg) 65%, #e8dccb 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-wrap: anywhere;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--espresso);
+      color: #fbf7f1;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--espresso);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--paper-2);
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--mocha);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .seg button.active {
+      background: var(--espresso);
+      color: #fff;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .btn {
+      border: 1px solid var(--sand);
+      background: var(--paper-2);
+      color: var(--espresso);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .btn.primary {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #fff;
+    }
+
+    .btn.danger {
+      background: #fdf2f1;
+      border-color: #e2b8b4;
+      color: var(--danger);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--sand);
+      background: var(--paper);
+      color: var(--mocha);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .tab.active {
+      background: var(--mocha);
+      border-color: var(--mocha);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--espresso);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mocha);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--sand);
+      background: #fffdf9;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 46px;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+    }
+
+    .mood-btn {
+      border: 1px solid var(--sand);
+      background: #fffdf9;
+      color: var(--espresso);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-height: 64px;
+    }
+
+    .mood-btn.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #fff;
+    }
+
+    .mood-emoji { font-size: 20px; }
+    .mood-label { font-size: 13px; font-weight: 600; }
+
+    .photo-box {
+      border: 1px dashed var(--latte);
+      background: #f8f2e8;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .photo-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .photo-toggle label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .photo-item {
+      background: var(--paper);
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      border: 1px solid var(--sand);
+      background: #fffdf9;
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--paper-2);
+      color: var(--mocha);
+      border: 1px solid var(--sand);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: var(--paper-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress > div {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cal-cell {
+      border: 1px solid var(--sand);
+      background: #fffdf9;
+      border-radius: 10px;
+      min-height: 76px;
+      padding: 6px;
+      font-size: 12px;
+    }
+
+    .cal-cell.muted {
+      opacity: 0.45;
+      background: var(--paper-2);
+    }
+
+    .cal-event {
+      margin-top: 4px;
+      background: var(--paper-2);
+      color: var(--espresso);
+      border-right: 3px solid var(--accent);
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 29, 22, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lock-screen.open { display: flex; }
+
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--paper);
+      border: 1px solid var(--sand);
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 13, 9, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 14px;
+      border: 3px solid var(--paper);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">د</div>
+        <div>
+          <h1 id="t-title">دفتر</h1>
+          <p id="t-subtitle">مذكرات شخصية • مزاج • أهداف • رزنامة • قفل تلقائي</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-lang="ar" class="active">العربية</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="fr">FR</button>
+        </div>
+        <button type="button" class="btn" id="lock-now-btn">🔒 قفل</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="journal" id="tab-journal">المذكرات والمزاج</button>
+      <button type="button" class="tab" data-tab="goals" id="tab-goals">أهداف السنة</button>
+      <button type="button" class="tab" data-tab="calendar" id="tab-calendar">الرزنامة والتنبيهات</button>
+      <button type="button" class="tab" data-tab="settings" id="tab-settings">الإعدادات والقفل</button>
+    </nav>
+
+    <!-- JOURNAL TAB -->
+    <section id="view-journal" class="grid">
+      <div>
+        <div class="card">
+          <h2 id="h-new-entry">تدوينة اليوم</h2>
+          <div class="field">
+            <label for="entry-date" id="l-date">التاريخ</label>
+            <input type="date" id="entry-date" />
+          </div>
+          <div class="field">
+            <label id="l-mood">مزاج اليوم (12 حالة)</label>
+            <div class="mood-grid" id="mood-grid"></div>
+          </div>
+          <div class="field">
+            <label for="entry-text" id="l-entry">ماذا يدور في بالك؟</label>
+            <textarea id="entry-text" placeholder="اكتبي تفاصيل يومك بهدوء..."></textarea>
+          </div>
+
+          <div class="photo-box">
+            <div class="photo-toggle">
+              <label>
+                <input type="checkbox" id="photo-section-enabled" />
+                <span id="l-photos-toggle">إضافة صور التقطت اليوم (اختياري — حد أقصى 5)</span>
+              </label>
+              <span class="pill" id="photo-count">0 / 5</span>
+            </div>
+            <div id="photo-controls" class="hidden">
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <input type="file" id="photo-input" accept="image/*" multiple />
+                <input type="time" id="photo-default-time" value="14:30" style="width:auto; min-width:130px;" />
+              </div>
+              <div class="status-note" id="photo-hint">يمكنك تعديل ساعة التقاط كل صورة بشكل مستقل، والحد الأقصى 5 صور لليوم.</div>
+              <div class="photo-grid" id="photo-grid"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="btn primary" id="save-entry-btn">حفظ التدوينة</button>
+            <button type="button" class="btn" id="clear-entry-btn">تفريغ الحقول</button>
+          </div>
+          <div class="status-note" id="entry-status"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 id="h-history">التدوينات السابقة</h2>
+          <div class="list" id="entries-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS TAB -->
+    <section id="view-goals" class="grid hidden">
+      <div class="card">
+        <h2 id="h-add-goal">إضافة هدف للسنة</h2>
+        <div class="field">
+          <label for="goal-title" id="l-goal-title">عنوان الهدف</label>
+          <input type="text" id="goal-title" placeholder="مثال: قراءة 24 كتابًا" />
+        </div>
+        <div class="field">
+          <label for="goal-steps" id="l-goal-steps">الخطوات (كل سطر خطوة)</label>
+          <textarea id="goal-steps" style="min-height:110px;" placeholder="اختيار القائمة&#10;تخصيص 20 دقيقة يوميًا"></textarea>
+        </div>
+        <button type="button" class="btn primary" id="add-goal-btn">إضافة الهدف</button>
+      </div>
+      <div class="card">
+        <h2 id="h-goals-list">قائمة الأهداف</h2>
+        <div class="list" id="goals-list"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR TAB -->
+    <section id="view-calendar" class="grid hidden">
+      <div class="card">
+        <h2 id="h-cal">رزنامة الشهر</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn" id="prev-month-btn">◀</button>
+          <strong id="cal-month-label"></strong>
+          <button type="button" class="btn" id="next-month-btn">▶</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="h-add-event">إضافة حدث وتنبيه</h2>
+        <div class="field">
+          <label for="ev-title" id="l-ev-title">اسم الحدث</label>
+          <input type="text" id="ev-title" placeholder="مثال: مراجعة مختبر أو قهوة مع صديقة" />
+        </div>
+        <div class="field">
+          <label for="ev-date" id="l-ev-date">التاريخ</label>
+          <input type="date" id="ev-date" />
+        </div>
+        <div class="field">
+          <label for="ev-time" id="l-ev-time">الوقت</label>
+          <input type="time" id="ev-time" value="18:00" />
+        </div>
+        <button type="button" class="btn primary" id="add-event-btn">حفظ الحدث</button>
+        <div class="list" id="events-list" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="view-settings" class="grid hidden">
+      <div class="card">
+        <h2 id="h-alerts">تنبيه نهاية اليوم</h2>
+        <div class="field">
+          <label for="eod-time" id="l-eod-time">ساعة التذكير بالكتابة</label>
+          <input type="time" id="eod-time" value="21:30" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn primary" id="save-eod-btn">حفظ ساعة التنبيه</button>
+          <button type="button" class="btn" id="req-notif-btn">تفعيل تنبيهات المتصفح</button>
+        </div>
+        <div class="status-note" id="eod-status"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="h-lock">القفل التلقائي وكلمة السر</h2>
+        <div class="field">
+          <label for="pin-input" id="l-pin">تعيين / تغيير كلمة السر (PIN)</label>
+          <input type="password" id="pin-input" placeholder="مثال: 1234" />
+        </div>
+        <div class="field">
+          <label for="idle-sec" id="l-idle">القفل التلقائي بعد الخمول (بالثواني، 0 لتعطيله)</label>
+          <input type="number" id="idle-sec" min="0" max="3600" value="60" style="width:100%; border:1px solid var(--sand); border-radius:12px; padding:12px 14px; min-height:46px; background:#fffdf9;" />
+        </div>
+        <div class="field">
+          <label for="bg-sec" id="l-bg">القفل بعد الخروج/إغلاق النافذة (بالثواني، 0 فوري)</label>
+          <input type="number" id="bg-sec" min="0" max="3600" value="0" style="width:100%; border:1px solid var(--sand); border-radius:12px; padding:12px 14px; min-height:46px; background:#fffdf9;" />
+        </div>
+        <button type="button" class="btn primary" id="save-lock-btn">حفظ إعدادات القفل</button>
+        <div class="status-note" id="lock-status"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LOCK SCREEN -->
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <h2 id="lock-title">دفتر مقفل</h2>
+      <p id="lock-desc" style="color:var(--muted); margin:6px 0 16px;">أدخلي كلمة السر للمتابعة</p>
+      <div class="field">
+        <input type="password" id="unlock-pin" placeholder="PIN" />
+      </div>
+      <button type="button" class="btn primary" id="unlock-btn" style="width:100%;">فتح القفل</button>
+      <div class="status-note" id="unlock-error" style="color:var(--danger);"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" alt="Preview" />
+  </div>
+
+  <script>
+    const STORAGE_KEY = "daftar_app_v1";
+    const MOODS = [
+      { id: "calm", emoji: "🌿", ar: "هادئ", en: "Calm", fr: "Calme" },
+      { id: "grateful", emoji: "🤍", ar: "ممتن", en: "Grateful", fr: "Reconnaissant" },
+      { id: "focused", emoji: "🎯", ar: "مركّز", en: "Focused", fr: "Concentré" },
+      { id: "happy", emoji: "☀️", ar: "سعيد", en: "Happy", fr: "Heureux" },
+      { id: "inspired", emoji: "✨", ar: "مُلهَم", en: "Inspired", fr: "Inspiré" },
+      { id: "cozy", emoji: "☕", ar: "دافئ", en: "Cozy", fr: "Douillet" },
+      { id: "tired", emoji: "🪫", ar: "متعب", en: "Tired", fr: "Fatigué" },
+      { id: "anxious", emoji: "🌧️", ar: "قلق", en: "Anxious", fr: "Anxieux" },
+      { id: "sad", emoji: "🥀", ar: "حزين", en: "Sad", fr: "Triste" },
+      { id: "nostalgic", emoji: "🕰️", ar: "حنين", en: "Nostalgic", fr: "Nostalgique" },
+      { id: "overwhelmed", emoji: "🌪️", ar: "مثقل", en: "Overwhelmed", fr: "Débordé" },
+      { id: "hopeful", emoji: "🌱", ar: "متفائل", en: "Hopeful", fr: "Optimiste" }
+    ];
+
+    const I18N = {
+      ar: {
+        title: "دفتر",
+        subtitle: "مذكرات شخصية • مزاج • أهداف • رزنامة • قفل تلقائي",
+        lockBtn: "🔒 قفل",
+        tabs: ["المذكرات والمزاج", "أهداف السنة", "الرزنامة والتنبيهات", "الإعدادات والقفل"],
+        newEntry: "تدوينة اليوم",
+        date: "التاريخ",
+        mood: "مزاج اليوم (12 حالة)",
+        entry: "ماذا يدور في بالك؟",
+        photosToggle: "إضافة صور التقطت اليوم (اختياري — حد أقصى 5)",
+        photoHint: "يمكنك تعديل ساعة التقاط كل صورة بشكل مستقل، والحد الأقصى 5 صور لليوم.",
+        saveEntry: "حفظ التدوينة",
+        clearEntry: "تفريغ الحقول",
+        history: "التدوينات السابقة",
+        saved: "تم حفظ التدوينة.",
+        maxPhotos: "الحد الأقصى 5 صور لليوم.",
+        lockTitle: "دفتر مقفل",
+        lockDesc: "أدخلي كلمة السر للمتابعة",
+        unlock: "فتح القفل",
+        wrongPin: "كلمة السر غير صحيحة."
+      },
+      en: {
+        title: "Daftar",
+        subtitle: "Personal journal • Mood • Goals • Calendar • Auto-lock",
+        lockBtn: "🔒 Lock",
+        tabs: ["Journal & Mood", "Yearly Goals", "Calendar & Alerts", "Settings & Lock"],
+        newEntry: "Today's Entry",
+        date: "Date",
+        mood: "Today's Mood (12 options)",
+        entry: "What is on your mind?",
+        photosToggle: "Add photos taken today (optional — max 5)",
+        photoHint: "Edit each photo's capture time independently; up to 5 photos per day.",
+        saveEntry: "Save Entry",
+        clearEntry: "Clear",
+        history: "Past Entries",
+        saved: "Entry saved.",
+        maxPhotos: "Maximum 5 photos per day.",
+        lockTitle: "Daftar Locked",
+        lockDesc: "Enter your PIN to continue",
+        unlock: "Unlock",
+        wrongPin: "Incorrect PIN."
+      },
+      fr: {
+        title: "Daftar",
+        subtitle: "Journal intime • Humeur • Objectifs • Calendrier • Verrouillage",
+        lockBtn: "🔒 Verrou",
+        tabs: ["Journal & Humeur", "Objectifs annuels", "Calendrier & Alertes", "Réglages & Verrou"],
+        newEntry: "Entrée du jour",
+        date: "Date",
+        mood: "Humeur du jour (12 choix)",
+        entry: "À quoi pensez-vous ?",
+        photosToggle: "Ajouter des photos prises aujourd'hui (optionnel — max 5)",
+        photoHint: "Modifiez l'heure de capture de chaque photo ; maximum 5 par jour.",
+        saveEntry: "Enregistrer",
+        clearEntry: "Effacer",
+        history: "Entrées récentes",
+        saved: "Entrée enregistrée.",
+        maxPhotos: "Maximum 5 photos par jour.",
+        lockTitle: "Daftar verrouillé",
+        lockDesc: "Saisissez le code PIN pour continuer",
+        unlock: "Déverrouiller",
+        wrongPin: "Code PIN incorrect."
+      }
+    };
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    function defaultState() {
+      return {
+        lang: "ar",
+        selectedMood: "calm",
+        entryDate: todayStr(),
+        entryText: "",
+        photoSectionEnabled: false,
+        photosByDate: {},
+        entries: [
+          {
+            id: 1,
+            date: todayStr(),
+            mood: "focused",
+            text: "بداية هادئة ومنظمة لليوم مع مراجعة الملاحظات والأهداف.",
+            photos: []
+          }
+        ],
+        goals: [
+          {
+            id: 1,
+            title: "قراءة 12 كتابًا هذا العام",
+            steps: [
+              { text: "تحديد قائمة الكتب", done: true },
+              { text: "قراءة 15 صفحة يوميًا", done: false }
+            ]
+          }
+        ],
+        events: [
+          { id: 1, title: "مراجعة نهاية الأسبوع", date: todayStr(), time: "19:00" }
+        ],
+        eodTime: "21:30",
+        pin: "",
+        idleSec: 60,
+        bgSec: 0,
+        lastBgAt: 0,
+        locked: false,
+        calMonth: new Date().toISOString().slice(0, 7)
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let lastActivity = Date.now();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        document.getElementById("entry-status").textContent = "تعذر حفظ الصور بسبب سعة التخزين المحلية.";
+      }
+    }
+
+    function currentPhotos() {
+      const d = document.getElementById("entry-date").value || todayStr();
+      if (!Array.isArray(state.photosByDate[d])) state.photosByDate[d] = [];
+      return state.photosByDate[d];
+    }
+
+    function applyLang() {
+      const t = I18N[state.lang] || I18N.ar;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-subtitle").textContent = t.subtitle;
+      document.getElementById("lock-now-btn").textContent = t.lockBtn;
+
+      const tabIds = ["journal", "goals", "calendar", "settings"];
+      tabIds.forEach((id, idx) => {
+        document.getElementById("tab-" + id).textContent = t.tabs[idx];
+      });
+
+      document.getElementById("h-new-entry").textContent = t.newEntry;
+      document.getElementById("l-date").textContent = t.date;
+      document.getElementById("l-mood").textContent = t.mood;
+      document.getElementById("l-entry").textContent = t.entry;
+      document.getElementById("l-photos-toggle").textContent = t.photosToggle;
+      document.getElementById("photo-hint").textContent = t.photoHint;
+      document.getElementById("save-entry-btn").textContent = t.saveEntry;
+      document.getElementById("clear-entry-btn").textContent = t.clearEntry;
+      document.getElementById("h-history").textContent = t.history;
+      document.getElementById("lock-title").textContent = t.lockTitle;
+      document.getElementById("lock-desc").textContent = t.lockDesc;
+      document.getElementById("unlock-btn").textContent = t.unlock;
+      renderMoods();
+    }
+
+    function renderMoods() {
+      const grid = document.getElementById("mood-grid");
+      grid.innerHTML = "";
+      MOODS.forEach(m => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mood-btn" + (state.selectedMood === m.id ? " active" : "");
+        btn.innerHTML = `<span class="mood-emoji">${m.emoji}</span><span class="mood-label">${m[state.lang] || m.ar}</span>`;
+        btn.onclick = () => {
+          state.selectedMood = m.id;
+          saveState();
+          renderMoods();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderPhotos() {
+      const enabled = !!state.photoSectionEnabled;
+      document.getElementById("photo-section-enabled").checked = enabled;
+      document.getElementById("photo-controls").classList.toggle("hidden", !enabled);
+
+      const photos = currentPhotos();
+      document.getElementById("photo-count").textContent = `${photos.length} / 5`;
+      document.getElementById("photo-input").disabled = photos.length >= 5;
+
+      const grid = document.getElementById("photo-grid");
+      grid.innerHTML = "";
+      photos.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "photo-item";
+        const img = document.createElement("img");
+        img.src = p.dataUrl;
+        img.onclick = () => {
+          document.getElementById("lightbox-img").src = p.dataUrl;
+          document.getElementById("lightbox").classList.add("open");
+        };
+        const timeInput = document.createElement("input");
+        timeInput.type = "time";
+        timeInput.value = p.time || "14:30";
+        timeInput.onchange = () => {
+          p.time = timeInput.value;
+          saveState();
+        };
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn danger";
+        delBtn.textContent = "✕";
+        delBtn.onclick = () => {
+          photos.splice(idx, 1);
+          saveState();
+          renderPhotos();
+        };
+        card.append(img, timeInput, delBtn);
+        grid.appendChild(card);
+      });
+    }
+
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderEntries() {
+      const list = document.getElementById("entries-list");
+      list.innerHTML = "";
+      state.entries.forEach(en => {
+        const mood = MOODS.find(m => m.id === en.mood) || MOODS[0];
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div class="item-head">
+            <strong>${en.date}</strong>
+            <span class="pill">${mood.emoji} ${mood[state.lang] || mood.ar}</span>
+          </div>
+          <div>${en.text || ""}</div>
+          <div class="status-note">${(en.photos && en.photos.length) ? `📷 ${en.photos.length} (${en.photos.map(x => x.time).join(", ")})` : ""}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function renderGoals() {
+      const list = document.getElementById("goals-list");
+      list.innerHTML = "";
+      state.goals.forEach((g, gi) => {
+        const doneCount = g.steps.filter(s => s.done).length;
+        const pct = g.steps.length ? Math.round((doneCount / g.steps.length) * 100) : 0;
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div class="item-head"><strong>${g.title}</strong><span class="pill">${pct}%</span></div>
+          <div class="progress"><div style="width:${pct}%"></div></div>
+          <div class="list"></div>
+        `;
+        const stepsEl = div.querySelector(".list");
+        g.steps.forEach((s, si) => {
+          const row = document.createElement("label");
+          row.style.display = "flex";
+          row.style.gap = "8px";
+          row.style.alignItems = "center";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = s.done;
+          cb.onchange = () => {
+            state.goals[gi].steps[si].done = cb.checked;
+            saveState();
+            renderGoals();
+          };
+          row.append(cb, document.createTextNode(s.text));
+          stepsEl.appendChild(row);
+        });
+        list.appendChild(div);
+      });
+    }
+
+    function renderCalendar() {
+      const [y, m] = state.calMonth.split("-").map(Number);
+      document.getElementById("cal-month-label").textContent = `${y}-${String(m).padStart(2, "0")}`;
+      const grid = document.getElementById("cal-grid");
+      grid.innerHTML = "";
+      const firstDay = new Date(y, m - 1, 1).getDay();
+      const daysInMonth = new Date(y, m, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-cell muted";
+        grid.appendChild(empty);
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const cell = document.createElement("div");
+        cell.className = "cal-cell";
+        cell.innerHTML = `<strong>${d}</strong>`;
+        state.events.filter(ev => ev.date === dateStr).forEach(ev => {
+          const tag = document.createElement("div");
+          tag.className = "cal-event";
+          tag.textContent = `🔔 ${ev.time} ${ev.title}`;
+          cell.appendChild(tag);
+        });
+        grid.appendChild(cell);
+      }
+
+      const evList = document.getElementById("events-list");
+      evList.innerHTML = "";
+      state.events.forEach(ev => {
+        const row = document.createElement("div");
+        row.className = "item";
+        row.innerHTML = `<strong>${ev.title}</strong> <span class="pill">${ev.date} • ${ev.time}</span>`;
+        evList.appendChild(row);
+      });
+    }
+
+    function syncLockScreen() {
+      const screen = document.getElementById("lock-screen");
+      screen.classList.toggle("open", !!(state.pin && state.locked));
+    }
+
+    function lockApp() {
+      if (!state.pin) return;
+      state.locked = true;
+      saveState();
+      syncLockScreen();
+    }
+
+    // Events
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.onclick = () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        applyLang();
+        renderEntries();
+      };
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        ["journal", "goals", "calendar", "settings"].forEach(id => {
+          document.getElementById("view-" + id).classList.toggle("hidden", id !== target);
+        });
+      };
+    });
+
+    document.getElementById("entry-date").value = state.entryDate || todayStr();
+    document.getElementById("entry-date").onchange = () => {
+      state.entryDate = document.getElementById("entry-date").value;
+      saveState();
+      renderPhotos();
+    };
+
+    document.getElementById("photo-section-enabled").onchange = e => {
+      state.photoSectionEnabled = e.target.checked;
+      saveState();
+      renderPhotos();
+    };
+
+    document.getElementById("photo-input").onchange = e => {
+      const files = Array.from(e.target.files || []);
+      const photos = currentPhotos();
+      const remaining = 5 - photos.length;
+      if (remaining <= 0) {
+        document.getElementById("entry-status").textContent = (I18N[state.lang] || I18N.ar).maxPhotos;
+        return;
+      }
+      const timeVal = document.getElementById("photo-default-time").value || "14:30";
+      files.slice(0, remaining).forEach(file => {
+        compressImage(file, dataUrl => {
+          if (currentPhotos().length < 5) {
+            currentPhotos().push({ dataUrl, time: timeVal });
+            saveState();
+            renderPhotos();
+          }
+        });
+      });
+      e.target.value = "";
+    };
+
+    document.getElementById("save-entry-btn").onclick = () => {
+      const date = document.getElementById("entry-date").value || todayStr();
+      const text = document.getElementById("entry-text").value.trim();
+      const photos = state.photoSectionEnabled ? [...currentPhotos()] : [];
+      state.entries.unshift({
+        id: Date.now(),
+        date,
+        mood: state.selectedMood,
+        text,
+        photos
+      });
+      saveState();
+      renderEntries();
+      document.getElementById("entry-status").textContent = (I18N[state.lang] || I18N.ar).saved;
+    };
+
+    document.getElementById("clear-entry-btn").onclick = () => {
+      document.getElementById("entry-text").value = "";
+      document.getElementById("entry-status").textContent = "";
+    };
+
+    document.getElementById("add-goal-btn").onclick = () => {
+      const title = document.getElementById("goal-title").value.trim();
+      if (!title) return;
+      const steps = document.getElementById("goal-steps").value
+        .split("\n").map(s => s.trim()).filter(Boolean)
+        .map(text => ({ text, done: false }));
+      state.goals.unshift({ id: Date.now(), title, steps });
+      saveState();
+      renderGoals();
+      document.getElementById("goal-title").value = "";
+      document.getElementById("goal-steps").value = "";
+    };
+
+    document.getElementById("prev-month-btn").onclick = () => {
+      const [y, m] = state.calMonth.split("-").map(Number);
+      const dt = new Date(y, m - 2, 1);
+      state.calMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+      saveState();
+      renderCalendar();
+    };
+
+    document.getElementById("next-month-btn").onclick = () => {
+      const [y, m] = state.calMonth.split("-").map(Number);
+      const dt = new Date(y, m, 1);
+      state.calMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+      saveState();
+      renderCalendar();
+    };
+
+    document.getElementById("add-event-btn").onclick = () => {
+      const title = document.getElementById("ev-title").value.trim();
+      const date = document.getElementById("ev-date").value || todayStr();
+      const time = document.getElementById("ev-time").value || "18:00";
+      if (!title) return;
+      state.events.push({ id: Date.now(), title, date, time });
+      saveState();
+      renderCalendar();
+      document.getElementById("ev-title").value = "";
+    };
+
+    document.getElementById("eod-time").value = state.eodTime || "21:30";
+    document.getElementById("save-eod-btn").onclick = () => {
+      state.eodTime = document.getElementById("eod-time").value || "21:30";
+      saveState();
+      document.getElementById("eod-status").textContent = `تم حفظ ساعة التذكير: ${state.eodTime}`;
+    };
+
+    document.getElementById("req-notif-btn").onclick = async () => {
+      if (!("Notification" in window)) return;
+      const perm = await Notification.requestPermission();
+      document.getElementById("eod-status").textContent = `حالة التنبيهات: ${perm}`;
+    };
+
+    document.getElementById("idle-sec").value = state.idleSec;
+    document.getElementById("bg-sec").value = state.bgSec;
+    document.getElementById("save-lock-btn").onclick = () => {
+      const pinVal = document.getElementById("pin-input").value.trim();
+      if (pinVal) state.pin = pinVal;
+      state.idleSec = Math.max(0, Number(document.getElementById("idle-sec").value) || 0);
+      state.bgSec = Math.max(0, Number(document.getElementById("bg-sec").value) || 0);
+      saveState();
+      document.getElementById("pin-input").value = "";
+      document.getElementById("lock-status").textContent = state.pin ? "تم حفظ كلمة السر ومؤقتات القفل." : "أدخلي كلمة سر أولًا لتفعيل القفل.";
+    };
+
+    document.getElementById("lock-now-btn").onclick = () => {
+      if (!state.pin) {
+        alert("يرجى تعيين كلمة سر (PIN) من تبويب الإعدادات والقفل أولًا.");
+        return;
+      }
+      lockApp();
+    };
+
+    document.getElementById("unlock-btn").onclick = () => {
+      const entered = document.getElementById("unlock-pin").value;
+      if (entered === state.pin) {
+        state.locked = false;
+        lastActivity = Date.now();
+        saveState();
+        document.getElementById("unlock-pin").value = "";
+        document.getElementById("unlock-error").textContent = "";
+        syncLockScreen();
+      } else {
+        document.getElementById("unlock-error").textContent = (I18N[state.lang] || I18N.ar).wrongPin;
+      }
+    };
+
+    document.getElementById("lightbox").onclick = () => {
+      document.getElementById("lightbox").classList.remove("open");
+    };
+
+    // Idle & background auto-lock
+    ["pointerdown", "keydown", "touchstart"].forEach(ev => {
+      window.addEventListener(ev, () => { lastActivity = Date.now(); }, { passive: true });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!state.pin) return;
+      if (document.hidden) {
+        state.lastBgAt = Date.now();
+        saveState();
+        if (state.bgSec === 0) lockApp();
+      } else {
+        const elapsed = (Date.now() - (state.lastBgAt || Date.now())) / 1000;
+        if (elapsed >= state.bgSec) lockApp();
+      }
+    });
+
+    setInterval(() => {
+      if (!state.pin || state.locked || !state.idleSec) return;
+      if ((Date.now() - lastActivity) / 1000 >= state.idleSec) lockApp();
+    }, 1000);
+
+    // Check background elapsed on load
+    if (state.pin && state.lastBgAt) {
+      const elapsed = (Date.now() - state.lastBgAt) / 1000;
+      if (elapsed >= state.bgSec) state.locked = true;
+    }
+
+    // Init
+    applyLang();
+    renderPhotos();
+    renderEntries();
+    renderGoals();
+    renderCalendar();
+    syncLockScreen();
+  </script>
+</body>
+</html>
